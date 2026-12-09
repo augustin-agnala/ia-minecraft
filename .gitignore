@@ -1,0 +1,18 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Serveur Minecraft, mondes et journaux (volumineux, non versionnés)
+serveur-mc/
+world/
+world-backup*/
+*.jar
+logs/
+*.log
+.env

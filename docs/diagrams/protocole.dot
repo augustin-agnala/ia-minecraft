@@ -1,0 +1,21 @@
+digraph proto {
+  graph [rankdir=LR, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.3, ranksep=1.4,
+         splines=spline, pad=0.3,
+         label="Protocole JSON entre corps et cerveau",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.14,0.08"];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#475569"];
+
+  body  [label="Corps\n(bot.js)", fillcolor="#DCFCE7"];
+  brain [label="Cerveau\n(brain.py)", fillcolor="#DCFCE7"];
+
+  ev  [label="Événements (champ event)\nhello, spawn, chat, health, death,\nkicked, disconnected,\ngoto_done, come_done, where, error", fillcolor="#FEF3C7"];
+  cmd [label="Commandes (champ cmd)\nchat, goto (x, z), come (joueur),\nwhere ; target facultatif", fillcolor="#FEF3C7"];
+
+  body -> ev [arrowhead=none];
+  ev -> brain;
+  brain -> cmd [arrowhead=none];
+  cmd -> body;
+  { rank=same; ev; cmd; }
+}

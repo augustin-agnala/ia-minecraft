@@ -1,0 +1,32 @@
+digraph agent {
+  graph [rankdir=LR, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.45, ranksep=0.8,
+         splines=spline, pad=0.3,
+         label="Séparation cerveau / corps : un cerveau Python, N corps mineflayer",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.12,0.07"];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#475569"];
+
+  op [label="Opérateur\n(console : say, goto,\ncome, where, @bot)"];
+
+  subgraph cluster_brain {
+    label="Cerveau : cerveau/brain.py (asyncio)"; color="#94A3B8"; style="rounded"; fontsize=11;
+    ws    [label="Serveur WebSocket\nregistre des bots\n{nom: connexion}", fillcolor="#DCFCE7"];
+    logic [label="Traitement des événements\net envoi des commandes\n(diffusion ou ciblage)", fillcolor="#DCFCE7"];
+  }
+
+  subgraph cluster_bodies {
+    label="Corps : bot/bot.js (Node.js, mineflayer)"; color="#94A3B8"; style="rounded"; fontsize=11;
+    b1 [label="Bot 1\nperception + pathfinder"];
+    b2 [label="Bot 2\nperception + pathfinder"];
+  }
+
+  mc [label="Serveur Minecraft\n1.20.4, mode hors ligne", fillcolor="#E0F2FE"];
+
+  op -> logic;
+  logic -> ws [dir=both];
+  ws -> b1 [dir=both, label=" JSON"];
+  ws -> b2 [dir=both, label=" JSON"];
+  b1 -> mc [dir=both];
+  b2 -> mc [dir=both];
+}

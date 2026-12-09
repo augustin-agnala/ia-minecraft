@@ -1,0 +1,19 @@
+{
+  "name": "bot",
+  "version": "1.0.0",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "license": "MIT",
+  "description": "Corps de l'agent : bot mineflayer piloté par le cerveau Python",
+  "dependencies": {
+    "mineflayer": "^4.25.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "ws": "^8.21.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
